@@ -77,21 +77,20 @@ def main() -> int:
     with zipfile.ZipFile(LABELS) as z, z.open("ssd_failure_label.csv") as f:
         lab = pd.read_csv(f)
     lab["failure_time"] = pd.to_datetime(lab["failure_time"])
-    add("# Датасет Alibaba ssd_smart_logs — EDA\n")
-    add("Источник: Tianchi dataId=95044, Xu et al., DSN 2021. "
-        "Каждый файл `yyyymmdd.csv` — ежедневный SMART-срез всех SSD.\n")
-    add("## Метки отказов\n")
-    add("| model | отказов |")
+    add("# Alibaba ssd_smart_logs dataset - EDA\n")
+    add("Source: Tianchi dataId=95044, Xu et al., DSN 2021. "
+        "Each file `yyyymmdd.csv` - daily SMART slice of all SSDs.\n")
+    add("## Failure labels\n")
+    add("| model | failures |")
     add("|---|---|")
     for m, n in lab["model"].value_counts().items():
         add(f"| {m} | {n} |")
-    add(f"| **всего** | **{len(lab)}** |")
+    add(f"| **total** | **{len(lab)}** |")
     add("")
-    add(f"Период меток: {lab['failure_time'].min().date()} … "
-        f"{lab['failure_time'].max().date()}\n")
+    add(f"Label period: {lab['failure_time'].min().date()} to {lab['failure_time'].max().date()}\n")
 
     failed_ids = set(lab["disk_id"].unique())
-    add(f"Уникальных дисков с отказом: {len(failed_ids)}\n")
+    add(f"Unique failing disks: {len(failed_ids)}\n")
 
     # ---- coverage over sampled days ----
     add("## Покрытие атрибутов (доля непустых значений, среднее по 24 суткам)\n")

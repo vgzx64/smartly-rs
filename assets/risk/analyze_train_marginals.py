@@ -29,7 +29,8 @@ def main() -> int:
         print(f"== {name}  (min {col.min():.3f} max {col.max():.3f})")
         if groups.nunique() <= 1:
             print(f"   near-constant: rate {df['label'].mean():.4f} "
-                  f"(n {len(df)}) — линейный вес не интерпретируем\n")
+                  f"(n {len(df)}) - linear weight is not interpretable
+")
             continue
         stats = df.groupby(groups, observed=True)["label"].agg(["mean", "size"])
         for interval, row in stats.iterrows():

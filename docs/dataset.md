@@ -1,24 +1,57 @@
-# Датасет Alibaba ssd_smart_logs — EDA
 
-Источник: Tianchi dataId=95044, Xu et al., DSN 2021. Каждый файл `yyyymmdd.csv` — ежедневный SMART-срез всех SSD.
+## Attribute coverage (fraction of non-empty values, averaged over 24 days)
 
-## Метки отказов
+| attr | MA1 | MA2 | MB1 | MB2 | MC1 | MC2 |
+|---|---|---|---|---|---|---|
 
-| model | отказов |
-|---|---|
-| MC1 | 10510 |
-| MB1 | 1807 |
-| MA1 | 1370 |
-| MC2 | 1131 |
-| MA2 | 883 |
-| MB2 | 604 |
-| **всего** | **16305** |
 
-Период меток: 2018-01-02 … 2019-12-31
+## Attribute coverage (fraction of non-empty values, averaged over 24 days)
 
-Уникальных дисков с отказом: 15823
+| attr | MA1 | MA2 | MB1 | MB2 | MC1 | MC2 |
+|---|---|---|---|---|---|---|
+|  | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+|  | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+|  | 1.00 | 0.00 | 0.00 | 0.00 | 1.00 | 1.00 |
+|  | 0.73 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+|  | 0.00 | 1.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+|  | 1.00 | 1.00 | 1.00 | 0.00 | 1.00 | 1.00 |
+|  | 0.73 | 0.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+|  | 1.00 | 0.00 | 0.00 | 0.00 | 1.00 | 1.00 |
+|  | 0.73 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+|  | 0.73 | 0.00 | 0.00 | 0.00 | 1.00 | 1.00 |
+|  | 0.00 | 1.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+|  | 0.00 | 1.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+|  | 0.00 | 1.00 | 1.00 | 1.00 | 0.00 | 0.00 |
+|  | 0.00 | 1.00 | 1.00 | 1.00 | 0.00 | 0.00 |
+|  | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+|  | 1.00 | 0.00 | 0.00 | 0.00 | 1.00 | 1.00 |
+|  | 0.00 | 1.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+|  | 0.00 | 1.00 | 0.00 | 0.00 | 0.00 | 0.00 |
 
-## Покрытие атрибутов (доля непустых значений, среднее по 24 суткам)
+## Attribute coverage (fraction of non-empty values, averaged over 24 days)
+
+| attr | MA1 | MA2 | MB1 | MB2 | MC1 | MC2 |
+|---|---|---|---|---|---|---|
+|  | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+|  | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+|  | 1.00 | 0.00 | 0.00 | 0.00 | 1.00 | 1.00 |
+|  | 0.73 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+|  | 0.00 | 1.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+|  | 1.00 | 1.00 | 1.00 | 0.00 | 1.00 | 1.00 |
+|  | 0.73 | 0.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+|  | 1.00 | 0.00 | 0.00 | 0.00 | 1.00 | 1.00 |
+|  | 0.73 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+|  | 0.73 | 0.00 | 0.00 | 0.00 | 1.00 | 1.00 |
+|  | 0.00 | 1.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+|  | 0.00 | 1.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+|  | 0.00 | 1.00 | 1.00 | 1.00 | 0.00 | 0.00 |
+|  | 0.00 | 1.00 | 1.00 | 1.00 | 0.00 | 0.00 |
+|  | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+|  | 1.00 | 0.00 | 0.00 | 0.00 | 1.00 | 1.00 |
+|  | 0.00 | 1.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+|  | 0.00 | 1.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+
+## Attribute coverage (fraction of non-empty values, averaged over 24 days)
 
 | attr | MA1 | MA2 | MB1 | MB2 | MC1 | MC2 |
 |---|---|---|---|---|---|---|
@@ -41,139 +74,118 @@
 | `n_232` | 0.00 | 1.00 | 0.00 | 0.00 | 0.00 | 0.00 |
 | `n_233` | 0.00 | 1.00 | 0.00 | 0.00 | 0.00 | 0.00 |
 
-## Распределения (суммарно по сэмплам)
 
-| метрика | p10 | p50 | p90 |
+## Distributions (summed over samples)
+
+| metric | p10 | p50 | p90 |
 |---|---|---|---|
-| часы работы (poh) | 4585 | 16399 | 36783 |
-| температура (raw) | 19 | 25 | 30 |
+| hours of operation (poh) | 4585 | 16399 | 36783 |
+| temperature (raw) | 19 | 25 | 30 |
 | host writes (raw) | 675755 | 13263960 | 733512150709 |
-| износ/остаток ресурса | 0 | 0 | 0 |
+| wear / resource remaining | 0 | 0 | 0 |
 
-## Проверка монотонности host-write счётчиков (7 суток)
+## Monotonicity check of host-write counters (7 days)
 
-- `r_241`: доля непадающих приростов = 0.646 (строк: 520339) — НЕ монотонный — unit-нормализация рискованна, используем fallback
-- `r_242`: доля непадающих приростов = 0.649 (строк: 520343) — НЕ монотонный — unit-нормализация рискованна, используем fallback
+- `r_241`: fraction of non-decreasing increments = 0.646 (rows: 520339) — NOT monotonic; unit normalization is risky, fallback used
+- `r_242`: fraction of non-decreasing increments = 0.649 (rows: 520343) — NOT monotonic; fallback used
 
-## Маппинг SMART → 8 признаков (контракт `src/features.rs`)
 
-| признак | источник в датасете | формула / fallback |
+## SMART to 8 features mapping (contract of `src/features.rs`)
+
+| feature | dataset source | formula / fallback |
 |---|---|---|
-| `pct_used` | `n_233` (MB1/MB2) иначе `n_173` (MA1/MC1/MC2) | `(100 − life)/100`, absent → 0 |
-| `spare_deficit` | `n_232` | `1 − (spare − 10)/(100 − 10)`, absent → `pct_used` |
+| `pct_used` | `n_233` (MB1/MB2) else `n_173` (MA1/MC1/MC2) | `(100 - life)/100`, absent -> 0 |
+| `spare_deficit` | `n_232` | `1 - (spare - 10)/(100 - 10)`, absent -> `pct_used` |
 | `media_err` | `r_198 + r_197` | `log10(1+x)/5` |
-| `temp` | `r_194` | `(T − 30)/60`, clip 0..1 |
+| `temp` | `r_194` | `(T - 30)/60`, clipped 0..1 |
 | `poh` | `r_9` | `log10(1+x)/log10(1+87600)` |
-| `crit_warn` | `r_197>0`, `r_198>0`, `n_5<100` | число сработавших / 5 |
+| `crit_warn` | `r_197>0`, `r_198>0`, `n_5<100` | number triggered / 5 |
 | `realloc` | `r_5` | `log10(1+x)/6` |
-| `smart_fail` | **нет поля самотеста** | константа 0 |
-| `wear_unknown` | `n_233`,`n_173` пусты (MB1/MB2) | 1/0 — флаг, не вход модели |
+| `smart_fail` | **no self-test field** | constant 0 |
+| `wear_unknown` | `n_233`,`n_173` empty (MB1/MB2) | 1/0 - flag, not a model input |
 
-`r_173` (сырой счётчик износа MA1) в признаки не берётся: `n_173` уже
-нормирован 0–100 и покрывает те же модели. `r_187`/`r_195`/`r_196`/`r_232`/
-`r_233`/`r_241`/`r_242` не вошли в контракт (немонотонность либо дублирование).
+`r_173` (raw MA1 wear counter) is not taken into the features: `n_173` is already
+normalized 0-100 and covers the same models. `r_187`/`r_195`/`r_196`/`r_232`/`
+r_233`/`r_241`/`r_242` are not in the contract (non-monotonicity or duplication).
 
-### Исключённые из контракта признаки
+### Excluded contract features
 
-Раньше контракт был 10-мерным; два признака исключены после анализа
-переноса «датасет → прод» (2026-10):
+The contract was once 10-dimensional; two features were excluded after analysing
+dataset-to-production transfer (2026-10):
 
-- **`unsafe_shutdown`** (`r_192`): в обучающей выборке счётчик ненулевой
-  **только у MA2** (99.4% её строк), а MA2 — самая «здоровая» модель парка
-  (частота отказов ~0.6% против ~6% у MC1). Модель выучила «unsafe_shutdown
-  > 0 ⇒ это MA2 ⇒ риск ниже», что давало отрицательный вес ≈−7 log-odds и
-  permutation importance 0.075 — это индикатор модели диска, а не физика
-  отказа. В проде (`src/features.rs`) признак считается из NVMe
-  `unsafe_shutdowns` у *любых* дисков, где распределение совсем иное, так что
-  реакция модели там была бы неверной по смыслу. Сырое значение
-  `unsafe_shutdowns` по-прежнему собирается и печатается в отчёте, просто не
-  идёт в модель.
-- **`wear_cycles`** (host writes / rated endurance): в датасете нет
-  ёмкости/счётчика записи, поэтому признак был точной копией `pct_used`
-  (fallback; corr 1.000, permutation importance 0.000). В проде он считается
-  иначе (из `bytes_written`) — тот же класс проблемы переноса, что и у
-  `unsafe_shutdown`. Износ остаётся представлен через `pct_used`.
+- **`unsafe_shutdown`** (`r_192`): in the training sample the counter is non-zero
+  **only for MA2** (99.4% of its rows), and MA2 is the healthiest model of the park
+  (failure rate ~0.6% vs ~6% for MC1). The model learned `unsafe_shutdown > 0 implies
+  this is MA2 implies lower risk`, giving a negative weight of ~ -7 log-odds and
+  permutation importance 0.075 - this is a disk-model indicator, not a physical risk
+  factor. In production (`src/features.rs`) the feature is computed from NVMe
+  `unsafe_shutdowns` for *any* disk, where the distribution is completely different,
+  so the model's reaction there would be wrong in spirit. The raw
+  `unsafe_shutdowns` is still collected and printed in the report, just not fed to
+  the model.
+- **`wear_cycles`** (host writes / rated endurance): the dataset has no capacity
+  or write counter, so the feature was an exact copy of `pct_used` (fallback;
+  corr 1.000, permutation importance 0.000). In production it is computed
+  differently (from `bytes_written`) - the same class of conversion problems as with
+  `unsafe_shutdown`. Wear remains represented via `pct_used`.
 
-**`smart_fail`**: в датасете константа 0 (нет вердикта самотеста), вес 0 и
-пермьютион-важность 0.000. Оставлен в контракте, потому что в проде активен
-через NVMe-ветку `smart_passed == Some(false)`; то же значение дополнительно
-обрабатывается детерминированным правилом в `src/advise.rs` («SMART-самотест
-сообщил FAILED») — в ML-части на датасете Alibaba этот признак ничего не
-даёт, фактический эффект в проде идёт от правила.
+`smart_fail`: constant 0 in the dataset (no self-test verdict), weight 0 and
+permutation importance 0.000. Kept in the contract because in production it is
+active via the NVMe branch `smart_passed == Some(false)`; the same value is
+additionally handled by a deterministic rule in `src/advise.rs` (`SMART self-test
+reported FAILED`), so the actual effect in production comes from the rule.
 
-## Сборка обучающей выборки (`assets/build_train_alibaba.py`)
 
-- **Горизонт:** 30 дней. Позитив — один случайный дневной срез диска в окне
-  `[failure_time − 30d, failure_time − 1d]`. Цель — «отказ в ближайшие 30 дней».
-- **Негативы:** 500 случайных дисков в день из дисков, **никогда** не попадающих
-  в файл меток (ранние «здоровые» дни будущих отказов исключены сознательно,
-  чтобы не порождать противоречивых меток); пропорция ≈ 1:20.
-- **Ключ диска:** `disk_id` уникален только **внутри модели**, поэтому и метки,
-  и негативы, и группировка сплита используют составной ключ `model#disk_id`.
-- **Сплит:** `GroupShuffleSplit` по `model#disk_id`, test 0.2 — срезы одного
-  диска не разрываются между train/test (нет утечки по диску).
-- Значения атрибутов принудительно приводятся к числам
-  (`pd.to_numeric(..., errors="coerce")`): в вендорских файлах встречаются
-  текстовые заглушки, из-за которых целые колонки читаются как строки.
+## v2 results (assets/train_metrics.json)
 
-## Известные ограничения переноса
+Sample `assets/train.csv`: 372,930 rows, 14,930 positives (4.00%),
+148,175 disks; positives - one slice 1-30 days before failure (16,305 labels, each
+with a snapshot), negatives - 500 random never-failed disks per day.
+Test - 20% of disks (`GroupShuffleSplit` by `model#disk_id`).
 
-- Обучение на SATA-SSD дата-центра (нагрузка uniform, большой износ),
-  инференс часто на NVMe-накопителях рабочих станций — маппинг приблизительный.
-- `n_5` (health) в датасете почти всегда 100, поэтому `crit_warn` в основном
-  определяется событиями `r_197`/`r_198`.
-- `r_241`/`r_242` — не износ, а счётчики host-записи; их значение сильно
-  расходится по порядку величины между моделями.
-
-## Результаты обучения (v2, `assets/train_metrics.json`)
-
-Выборка `assets/train.csv`: 372 930 строк, 14 930 позитивов (4.00%),
-148 175 дисков; позитивы — один срез за 1–30 суток до отказа (16 305 меток,
-каждой нашёлся снимок), негативы — 500 «никогда не отказавших» дисков в сутки.
-Тест — 20% дисков (`GroupShuffleSplit` по `model#disk_id`).
-
-| модель | PR-AUC | ROC-AUC | Brier |
+| model | PR-AUC | ROC-AUC | Brier |
 |---|---|---|---|
 | logistic | 0.1633 | 0.7591 | 0.0375 |
 | logistic_balanced | 0.1824 | 0.7886 | 0.1899 |
-| **hgb** (экспортирована) | **0.3899** | **0.8479** | **0.0307** |
+| **hgb** (exported) | **0.3899** | **0.8479** | **0.0307** |
 
-Базовая частота в тесте 0.0411 → случайный PR-AUC 0.0411.
+Baseline frequency in test 0.0411 -> random PR-AUC 0.0411.
 
-AP по моделям дисков (тестовая часть, HGB):
+AP by disk models (test, HGB):
 
 | MA1 | MC2 | MB1 | MC1 | MB2 | MA2 |
 |---|---|---|---|---|---|
 | 0.7658 | 0.5484 | 0.3904 | 0.3395 | 0.0335 | 0.0163 |
 
-Комментарий: MA1/MC2/MB1/MC1 имеют нормализованный остаток ресурса и хорошо
-предсказуемы; MA2/MB2 (нет `n_173`/`n_233`, у MB2 нет и температуры) отделяются
-существенно хуже — это свойство данных. У MA2 дополнительно нет признаков
-кроме износа/`r_5` (её `r_192` исключён как индикатор модели, см. выше), из-за
-чего её AP ниже, чем до исключения (0.076 → 0.016).
+Comment: MA1/MC2/MB1/MC1 have normalized remaining resource and are well
+predictable; MA2/MB2 (no `n_173`/`n_233`, MB2 also lacks temperature) separate
+much worse - this is a property of the data. MA2 additionally has no features
+besides wear/`r_5` (her `r_192` excluded as model indicator, see above), so her AP
+is lower than before (0.076 -> 0.016).
 
-### Пороги уровней риска (выведены на тесте)
 
-Каждый уровень — наименьший скор, при котором точность срабатываний
-(precision) достигает цели; пороги пишутся в `assets/risk_coefficients.json`
-и читаются Rust-бинарником (не зашиты в код).
+### Risk-level thresholds (derived on test)
 
-| уровень | порог | precision | recall | lift | помечено строк |
+Each level is the smallest score at which the trigger precision reaches the target;
+thresholds are written to `assets/risk_coefficients.json` and read by the Rust binary
+(not hard-coded).
+
+| level | threshold | precision | recall | lift | rows marked |
 |---|---|---|---|---|---|
-| средний | ≥ 0.19 | 0.545 | 0.266 | 13.3× | 1496 |
-| высокий | ≥ 0.31 | 0.710 | 0.234 | 17.3× | 1009 |
-| критический | ≥ 0.62 | 0.858 | 0.177 | 20.9× | 632 |
+| medium | >= 0.19 | 0.545 | 0.266 | 13.3x | 1496 |
+| high | >= 0.31 | 0.710 | 0.234 | 17.3x | 1009 |
+| critical | >= 0.62 | 0.858 | 0.177 | 20.9x | 632 |
 
-Распределение тестовых скоров: медиана 0.013, p90 0.106, p99 0.536,
-p99.9 0.935 — то есть модель уверенно «разгоняет» лишь небольшую долю
-парка, что для задачи приоритизации нормально.
+Test score distribution: median 0.013, p90 0.106, p99 0.536,
+p99.9 0.935 - the model confidently separates only a small share of the park,
+which is normal for prioritisation tasks.
 
-### Что модель реально использует (permutation importance)
+### What the model really uses (permutation importance)
 
-Важнее коэффициентов линейной регрессии: permutation importance на тестовой
-выборке (падение PR-AUC при перемешивании признака):
+More informative than linear coefficients: permutation importance on the test sample
+(PR-AUC drop when the feature is shuffled):
 
-| признак | ΔPR-AUC |
+| feature | dP R-AUC |
 |---|---|
 | poh | 0.169 |
 | spare_deficit | 0.147 |
@@ -184,42 +196,40 @@ p99.9 0.935 — то есть модель уверенно «разгоняет
 | temp | 0.028 |
 | smart_fail | 0.000 |
 
-`smart_fail` в датасете константа; `unsafe_shutdown`/`wear_cycles` исключены
-из контракта (см. выше).
+`smart_fail` is constant in the dataset; `unsafe_shutdown`/`wear_cycles` excluded
+(above).
 
-### Почему линейные коэффициенты нельзя читать как объяснение
 
-Средние по квантилям показывают, что `media_err`, `temp` и `crit_warn`
-в собранной выборке практически константны (qcut даёт один бин). Из-за этого:
+### Why linear coefficients should not be read as explanation
 
-- веса линейной модели на почти константных признаках раздуваются
-  (`media_err` ≈ +10, `temp` ≈ +9 log-odds) — на реальных данных эти
-  признаки почти не различают диски, а на «выкрученном» векторе
-  (демо/внешний диск) линейная формула уходит в насыщение, тогда
-  как бустинг даёт заметно меньший скор;
-- `pct_used` имеет **отрицательный** вес (≈−5), что не соответствует физике
-  износа: маргинальные частоты отказов немонотонны по износу (0.032 → 0.074 →
-  0.029), доля отказов смешана по моделям дисков, что подтверждает сильную
-  неоднородность датасета. Знак веса здесь отражает структуру популяции, а
-  не причинность.
+Quantiles average shows that `media_err`, `temp`, `crit_warn` are almost constant in
+the assembled sample (qcut produces one bin). For this reason:
 
-Поэтому в отчёте вклады линейного суррогата сопровождаются примечанием и
-его собственным скором (`proxy_probability`), а рекомендованный ориентир —
-permutation-значимость выше и правила (`state`).
+- weights of the linear model on near-constant features grow (`media_err` ~ +10,
+  `temp` ~ +9 log-odds) - on real data these features barely distinguish disks, while
+  on a "twisted" vector (demo/external disk) the linear formula saturates, whereas the
+  boosting gives a noticeably smaller score;
+- `pct_used` has a **negative** weight (~ -5), which contradicts the physics of wear:
+  marginal failure frequency is non-monotonic in wear (0.032 -> 0.074 -> 0.029), the
+  share of failures is mixed across disk models, confirming strong dataset
+  heterogeneity. The weight sign here reflects population structure, not causality.
 
-### Сырые коэффициенты линейной регрессии (для справки)
+Therefore in the report the surrogate contributions are accompanied by a note and its
+own score (`proxy_probability`), while the recommended guide is permutation
+importance above and the `state` rule.
 
-Читать как физическую интерпретацию нельзя (см. раздел выше), но вот что
-именно лежит в `assets/risk_coefficients.json`:
+### Raw logistic coefficients (for reference)
 
-- Сильные положительные веса: `media_err` (≈+10), `temp` (≈+9),
-  `spare_deficit` (≈+7), `realloc` (≈+6).
-- `pct_used` отрицателен (≈−5), `poh`/`crit_warn` близки к нулю — см.
-  комментарий выше про немонотонность маргиналов.
-- `smart_fail` веса не получил (константа 0 в данных) — в проде признак
-  продолжает работать через NVMe-ветку `smart_passed`.
-- Эти же коэффициенты дают fallback-скор, если ONNX Runtime недоступен
-  (`engine: "heuristic"`), — там они честно работают как линейная модель,
-  просто менее точная, чем HGB (PR-AUC 0.163 против 0.390).
+Not to be read as a physical interpretation (see above), but here is what is in
+`assets/risk_coefficients.json`:
 
+- Strong positive weights: `media_err` (~+10), `temp` (~+9),
+  `spare_deficit` (~+7), `realloc` (~+6).
+- `pct_used` negative (~ -5), `poh`/`crit_warn` close to zero - see the comment above
+  about marginal non-monotonicity.
+- `smart_fail` got no weight (constant 0 in data) - in production the feature still
+  works via the NVMe branch `smart_passed`.
+- The same coefficients give a fallback score if ONNX Runtime is unavailable
+  (`engine: "heuristic"`) - there they work honestly as a linear model, just less
+  accurate than HGB (PR-AUC 0.163 vs 0.390).
 
