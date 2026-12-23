@@ -52,6 +52,7 @@ pub struct Assessment {
     pub risk_level: RiskLevel,
     pub recovery: RecoveryAdvice,
     pub erase: EraseAdvice,
+    pub forensics: Forensics,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -68,6 +69,138 @@ pub struct EraseAdvice {
     /// Commands/methods (printed, never executed by smartly-rs).
     pub methods: Vec<String>,
     pub warnings: Vec<String>,
+}
+
+/// Physical NAND flash viability (recovery-oriented view of the hybrid
+/// framework in Rakhymbayev et al., Symmetry 2026, MDPI 18(7):1136).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum NandState {
+    /// Cells functional, data accessible.
+    Alive,
+    /// Wear/error accumulation lowers recovery odds.
+    Degrading,
+    /// Severely damaged or unresponsive; recovery practically impossible.
+    Critical,
+}
+
+/// Controller / FTL stability as reported by SMART/NVMe telemetry.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ControllerState {
+    Stable,
+    Unstable,
+    Failed,
+}
+
+/// TRIM status, best-effort from mount options.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum TrimState {
+    Enabled,
+    Disabled,
+    Unknown,
+}
+
+/// Forensic recovery class from NAND x controller x TRIM.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum RecoveryClass {
+    Possible,
+    Partial,
+    Impossible,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct Forensics {
+    pub nand: NandState,
+    pub controller: ControllerState,
+    pub trim: TrimState,
+    pub encryption: bool,
+    pub recovery_class: RecoveryClass,
+    pub notes: Vec<String>,
+}
+
+fn nand_state(h: &Health) -> NandState {
+    let critical = h.smart_passed == Some(false)
+        || matches!((h.available_spare, h.spare_threshold), (Some(s), Some(t)) if s <= t)
+        || h.percentage_used.is_some_and(|p| p >= 95.0)
+        || h.media_errors.is_some_and(|m| m >= 100)
+        || h.temperature_c.is_some_and(|t| t >= 75.0);
+    if critical {
+        return NandState::Critical;
+    }
+    let degrading = matches!((h.available_spare, h.spare_threshold), (Some(s), Some(t)) if s <= t + 10.0)
+        || h.percentage_used.is_some_and(|p| p >= 70.0)
+        || h.media_errors.is_some_and(|m| m > 0)
+        || h.uncorr_errors.is_some_and(|u| u > 0)
+        || h.pending_sectors.is_some_and(|p| p > 0)
+        || h.realloc_sectors.is_some_and(|r| r >= 100)
+        || h.temperature_c.is_some_and(|t| t >= 60.0);
+    if degrading {
+        NandState::Degrading
+    } else {
+        NandState::Alive
+    }
+}
+
+fn controller_state(h: &Health) -> ControllerState {
+    if h.read_only_mode || h.critical_warning.is_some_and(|cw| cw & 0b100 != 0) {
+        return ControllerState::Failed;
+    }
+    if h.critical_warning.is_some_and(|cw| cw & 0b011 != 0) {
+        return ControllerState::Unstable;
+    }
+    ControllerState::Stable
+}
+
+fn trim_state(h: &Health) -> TrimState {
+    match h.trim_enabled {
+        Some(true) => TrimState::Enabled,
+        Some(false) => TrimState::Disabled,
+        None => TrimState::Unknown,
+    }
+}
+
+/// MDPI Table 4 decision layer: NAND x controller x TRIM -> recovery class.
+fn recovery_class(nand: NandState, controller: ControllerState, trim: TrimState) -> RecoveryClass {
+    match (nand, controller) {
+        (NandState::Critical, _) | (_, ControllerState::Failed) => RecoveryClass::Impossible,
+        (NandState::Degrading, ControllerState::Unstable) => RecoveryClass::Impossible,
+        (NandState::Degrading, ControllerState::Stable) => RecoveryClass::Partial,
+        (NandState::Alive, ControllerState::Unstable) => RecoveryClass::Partial,
+        (NandState::Alive, ControllerState::Stable) => match trim {
+            TrimState::Enabled => RecoveryClass::Partial,
+            _ => RecoveryClass::Possible,
+        },
+    }
+}
+
+pub fn forensics(h: &Health) -> Forensics {
+    let nand = nand_state(h);
+    let controller = controller_state(h);
+    let trim = trim_state(h);
+    let mut notes = Vec::new();
+    if trim == TrimState::Unknown {
+        notes.push(
+            "TRIM status unknown (no mounted filesystem): freed blocks may already be zeroed by garbage collection"
+                .into(),
+        );
+    }
+    if h.encryption_active {
+        notes.push(
+            "device is actively encrypted: without the key, recovery is impossible even from healthy NAND"
+                .into(),
+        );
+    }
+    Forensics {
+        nand,
+        controller,
+        trim,
+        encryption: h.encryption_active,
+        recovery_class: recovery_class(nand, controller, trim),
+        notes,
+    }
 }
 
 /// Map a probability to a risk level using the score cut-offs derived on
@@ -189,6 +322,7 @@ fn classify(h: &Health) -> (DriveState, Vec<String>) {
 pub fn assess(h: &Health, risk: &RiskResult) -> Assessment {
     let (state, state_reasons) = classify(h);
     let risk_level = risk_level(risk.probability);
+    let forensics = forensics(h);
 
     let recovery = match state {
         DriveState::Ok => RecoveryAdvice {
@@ -245,6 +379,7 @@ pub fn assess(h: &Health, risk: &RiskResult) -> Assessment {
         risk_level,
         recovery,
         erase: erase_advice(h),
+        forensics,
     }
 }
 
@@ -444,5 +579,33 @@ mod tests {
         assert_eq!(risk_level(t.critical - 0.001), RiskLevel::High);
         assert_eq!(risk_level(t.critical), RiskLevel::Critical);
         assert_eq!(risk_level(1.0), RiskLevel::Critical);
+    }
+
+    #[test]
+    fn forensic_decision_table() {
+        let mk = |trim| Health {
+            trim_enabled: trim,
+            ..healthy_nvme()
+        };
+        // alive + stable: TRIM off -> possible, on -> partial, unknown -> possible
+        assert_eq!(forensics(&mk(Some(false))).recovery_class, RecoveryClass::Possible);
+        assert_eq!(forensics(&mk(Some(true))).recovery_class, RecoveryClass::Partial);
+        assert_eq!(forensics(&mk(None)).recovery_class, RecoveryClass::Possible);
+        // degrading + stable -> partial
+        let mut h = mk(Some(false));
+        h.percentage_used = Some(80.0);
+        assert_eq!(forensics(&h).recovery_class, RecoveryClass::Partial);
+        // alive + controller unstable -> partial
+        let mut h = mk(None);
+        h.critical_warning = Some(0b001);
+        assert_eq!(forensics(&h).recovery_class, RecoveryClass::Partial);
+        // controller failed -> impossible
+        let mut h = mk(None);
+        h.read_only_mode = true;
+        assert_eq!(forensics(&h).recovery_class, RecoveryClass::Impossible);
+        // NAND critical (failed self-test) -> impossible
+        let mut h = mk(None);
+        h.smart_passed = Some(false);
+        assert_eq!(forensics(&h).recovery_class, RecoveryClass::Impossible);
     }
 }

@@ -48,6 +48,9 @@ pub struct Health {
     pub crypto_erase_supported: Option<bool>,
     /// Device (or its partition) is inside an active LUKS/dm-crypt mapping.
     pub encryption_active: bool,
+    /// Continuous TRIM/discard seen on a mounted partition of this device,
+    /// if detectable at all (`None` = unknown — e.g. no mounted filesystem).
+    pub trim_enabled: Option<bool>,
     /// Where the data came from: `smartctl`, `nvme-cli`, `demo`, `fixture`.
     pub source: String,
     /// Non-fatal problems (missing tools, permission denied, ...).

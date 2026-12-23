@@ -26,6 +26,7 @@ pub fn scenario(name: &str) -> Result<Health> {
         "healthy" => Ok(Health {
             temperature_c: Some(39.0),
             percentage_used: Some(3.0),
+            trim_enabled: Some(true),
             available_spare: Some(100.0),
             spare_threshold: Some(10.0),
             media_errors: Some(0),

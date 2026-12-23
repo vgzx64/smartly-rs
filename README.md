@@ -139,7 +139,7 @@ src/
   model.rs     unified Health structure, NVMe/SATA SMART parser
   features.rs  8 normalized features
   infer.rs     ONNX inference (ort) + fallback + feature contributions
-  advise.rs    rules: state, recovery, erase verdict
+  advise.rs    rules: state, recovery, erase verdict; forensic layer (NAND/controller/TRIM)
   report.rs    text and JSON report
   demo.rs      scenarios healthy/worn/critical
 assets/        risk_model.onnx, risk_coefficients.json, train_metrics.json,

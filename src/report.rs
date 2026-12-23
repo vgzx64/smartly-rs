@@ -4,7 +4,10 @@ use std::io::IsTerminal;
 
 use serde::Serialize;
 
-use crate::advise::{Assessment, DriveState, EraseVerdict, Feasibility, RiskLevel};
+use crate::advise::{
+    Assessment, ControllerState, DriveState, EraseVerdict, Feasibility, NandState, RecoveryClass,
+    RiskLevel, TrimState,
+};
 use crate::features;
 use crate::infer::RiskResult;
 use crate::model::Health;
@@ -227,6 +230,34 @@ pub fn print_text(r: &Report, explain: bool) {
         Feasibility::Low => ("LOW", "31"),
     };
     println!("Assessment: {}", color(c, feas_code, feas_str));
+    let nand = match a.forensics.nand {
+        NandState::Alive => "alive",
+        NandState::Degrading => "degrading",
+        NandState::Critical => "critical",
+    };
+    let ctrl = match a.forensics.controller {
+        ControllerState::Stable => "stable",
+        ControllerState::Unstable => "unstable",
+        ControllerState::Failed => "failed",
+    };
+    let trim = match a.forensics.trim {
+        TrimState::Enabled => "enabled",
+        TrimState::Disabled => "disabled",
+        TrimState::Unknown => "unknown",
+    };
+    let cls = match a.forensics.recovery_class {
+        RecoveryClass::Possible => "possible",
+        RecoveryClass::Partial => "partial",
+        RecoveryClass::Impossible => "impossible",
+    };
+    println!(
+        "Forensic layer (NAND x controller x TRIM x encryption): NAND {} | controller {} | TRIM {} | encrypted {}",
+        nand, ctrl, trim, a.forensics.encryption
+    );
+    println!("Recovery class: {}", cls);
+    for n in &a.forensics.notes {
+        println!("  - {n}");
+    }
     println!("{}", a.recovery.explanation);
 
     println!();

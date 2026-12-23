@@ -188,6 +188,37 @@ pub fn is_root_device(device: &str) -> Result<bool> {
     Ok(false)
 }
 
+/// Best-effort TRIM status: whether any mounted partition of `device`
+/// carries the `discard` mount option (continuous TRIM). A periodic
+/// `fstrim` timer is invisible here; no mounted filesystem => `None`.
+fn trim_enabled(device: &str) -> Option<bool> {
+    let want = device.strip_prefix("/dev/").unwrap_or(device);
+    let content = std::fs::read_to_string("/proc/mounts").ok()?;
+    let mut mounted = false;
+    let mut discard = false;
+    for line in content.lines() {
+        let mut parts = line.split_whitespace();
+        let dev = parts.next().unwrap_or("");
+        let _mnt = parts.next().unwrap_or("");
+        let _fstype = parts.next().unwrap_or("");
+        let opts = parts.next().unwrap_or("");
+        let have = dev.strip_prefix("/dev/").unwrap_or(dev);
+        if !have.starts_with(want) {
+            continue;
+        }
+        if have.len() > want.len()
+            && !have[want.len()..].starts_with(|c: char| c.is_ascii_digit() || c == 'p')
+        {
+            continue;
+        }
+        mounted = true;
+        if opts.split(',').any(|o| o == "discard") {
+            discard = true;
+        }
+    }
+    if mounted { Some(discard) } else { None }
+}
+
 /// Run `smartctl --json --all <dev>` and parse it.
 /// On failure, retry with `-d <driver>` (ATA passthrough over USB-SATA
 /// bridges). Plain `smartctl -j -a /dev/sdX` often cannot reach a drive
@@ -342,6 +373,17 @@ pub fn probe(device: &str) -> Result<Health> {
         notes.push(
             "media type not determined (SSD/HDD) — recommendations given without drive type".into(),
         );
+    }
+    // -- filesystem: TRIM status ------------------------------------
+    // Best-effort: any mounted partition with the `discard` mount option
+    // means continuous TRIM is on; a periodic `fstrim` timer is invisible.
+    if h.is_ssd != Some(false) {
+        if let Some(t) = trim_enabled(&h.device) {
+            h.trim_enabled = Some(t);
+            if t {
+                notes.push("TRIM/discard enabled on a mounted partition".into());
+            }
+        }
     }
     h.notes = notes;
     Ok(h)
